@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal - Digital Mess Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      /* Attractive gradient background with subtle pattern overlay */
+      background: linear-gradient(120deg, #e0eafc 0%, #00c6ff 100%);
+      position: relative;
+      /* Optional: add a subtle SVG pattern overlay for extra style */
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: url('https://www.transparenttextures.com/patterns/cubes.png') repeat;
+      opacity: 0.08;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .student-header {
+      background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%);
+      color: #fff;
+      padding: 32px 0 24px 0;
+      text-align: center;
+      box-shadow: 0 2px 16px rgba(44,83,100,0.18);
+      border-radius: 0 0 32px 32px;
+      position: relative;
+      z-index: 2;
+    }
+    .student-header h1 {
+      font-size: 2.4rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .student-header .student-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      margin-right: 10px;
+      background: #fff;
+      box-shadow: 0 2px 12px #00c6ff44;
+    }
+    .student-info-card {
+      max-width: 1000px;
+      margin: 40px auto 0 auto;
+      background: rgba(255,255,255,0.97);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(44,83,100,0.15);
+      padding: 40px 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+    .student-details, .mess-details {
+      flex: 1 1 340px;
+      min-width: 260px;
+      background: #f7f9fa;
+      border-radius: 18px;
+      box-shadow: 0 2px 12px #007bff11;
+      padding: 24px 20px;
+      margin-bottom: 12px;
+    }
+    .student-details h2, .mess-details h2 {
+      color: #007bff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+    .student-details ul, .mess-details ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 1.08rem;
+      color: #2c5364;
+    }
+    .student-details ul li, .mess-details ul li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #e0eafc;
+      border-radius: 8px;
+      padding: 8px 12px;
+      box-shadow: 0 1px 6px #007bff08;
+    }
+    .student-details ul li i, .mess-details ul li i {
+      color: #00c6ff;
+      font-size: 1.2rem;
+      min-width: 26px;
+      text-align: center;
+    }
+    .charts-section {
+      flex: 1 1 100%;
+      margin-top: 24px;
+      background: #f7f9fa;
+      border-radius: 18px;
+      box-shadow: 0 2px 12px #007bff11;
+      padding: 24px 20px;
+    }
+    .charts-section h2 {
+      color: #007bff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+    .charts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .chart-container {
+      flex: 1 1 320px;
+      min-width: 260px;
+      background: #e0eafc;
+      border-radius: 12px;
+      padding: 18px 12px;
+      box-shadow: 0 1px 6px #007bff08;
+      margin-bottom: 12px;
+      text-align: center;
+      border: 2px solid transparent;
+      border-image: linear-gradient(90deg, #007bff 0%, #00c6ff 100%) 1;
+    }
+    .chart-container canvas {
+      margin: 0 auto;
+      display: block;
+      max-width: 100%;
+      height: 220px !important;
+    }
+    .student-actions {
+      flex: 1 1 100%;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .logout-btn {
+      background: #ff4d4f;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      box-shadow: 0 2px 8px #ff4d4f33;
+      margin-top: 8px;
+      animation: pulseBtn 1.5s infinite alternate;
+    }
+    .logout-btn:hover {
+      background: #e63946;
+    }
+    @keyframes pulseBtn {
+      from { box-shadow: 0 0 16px 2px #ff4d4f55; }
+      to { box-shadow: 0 0 32px 8px #ff4d4f88; }
+    }
+    @media (max-width: 900px) {
+      .student-info-card {
+        padding: 24px 8px;
+        gap: 24px;
+      }
+      .charts-row {
+        gap: 18px;
+      }
+    }
+    @media (max-width: 700px) {
+      .student-header h1 {
+        font-size: 1.5rem;
+      }
+      .student-info-card {
+        flex-direction: column;
+        padding: 12px 2px;
+      }
+      .student-details, .mess-details, .charts-section {
+        min-width: 98vw;
+        padding: 12px 6px;
+      }
+      .chart-container {
+        min-width: 98vw;
+        padding: 8px 2px;
+      }
+      .student-details, .mess-details, .charts-section, .chart-container {
+        box-shadow: 0 2px 8px #00c6ff22;
+      }
+    }
+    /* Add below your existing <style> section for a more attractive, examiner-friendly look */
+
+    /* Animated gradient background with floating shapes */
+    body {
+      background: linear-gradient(120deg, #e0eafc 0%, #00c6ff 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: url('https://www.transparenttextures.com/patterns/cubes.png') repeat;
+      opacity: 0.07;
+      z-index: 0;
+      pointer-events: none;
+      animation: bgFloat 14s linear infinite alternate;
+    }
+    @keyframes bgFloat {
+      from { background-position: 0 0; }
+      to { background-position: 80px 60px; }
+    }
+
+    /* Card hover and shadow effects */
+    .student-details, .mess-details, .charts-section, .chart-container {
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .student-details:hover, .mess-details:hover, .charts-section:hover, .chart-container:hover {
+      box-shadow: 0 8px 32px #00c6ff44;
+      transform: scale(1.02);
+    }
+
+    /* Section titles with underline animation */
+    .student-details h2, .mess-details h2, .charts-section h2 {
+      position: relative;
+    }
+    .student-details h2::after, .mess-details h2::after, .charts-section h2::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 4px;
+      background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%);
+      border-radius: 2px;
+      margin-top: 6px;
+      animation: underlineGlow 2s infinite alternate;
+    }
+    @keyframes underlineGlow {
+      from { opacity: 0.7; }
+      to { opacity: 1; box-shadow: 0 0 12px #00c6ff88; }
+    }
+
+    /* List icons bounce for fun */
+    .student-details ul li i, .mess-details ul li i {
+      animation: bounceIcon 2s infinite alternate;
+    }
+    @keyframes bounceIcon {
+      from { transform: translateY(0);}
+      to { transform: translateY(-6px);}
+    }
+
+    /* Chart containers with gradient border */
+    .chart-container {
+      border: 2px solid transparent;
+      border-image: linear-gradient(90deg, #007bff 0%, #00c6ff 100%) 1;
+    }
+
+    /* Logout button with pulse effect */
+    .logout-btn {
+      box-shadow: 0 0 16px 2px #ff4d4f55, 0 4px 16px rgba(255,77,79,0.12);
+      animation: pulseBtn 1.5s infinite alternate;
+    }
+    @keyframes pulseBtn {
+      from { box-shadow: 0 0 16px 2px #ff4d4f55; }
+      to { box-shadow: 0 0 32px 8px #ff4d4f88; }
+    }
+
+    /* Responsive: make everything pop on mobile */
+    @media (max-width: 700px) {
+      .student-header h1 {
+        font-size: 1.2rem;
+      }
+      .student-details, .mess-details, .charts-section, .chart-container {
+        box-shadow: 0 2px 8px #00c6ff22;
+      }
+    }
+
+    /* Add this to your <style> section for a more attractive blue-violet themed portal */
+
+    /* Vibrant blue-violet animated gradient background */
+    body {
+      background: linear-gradient(120deg, #3a8dde 0%, #7f53ac 50%, #647dee 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle animated overlay for depth */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: url('https://www.transparenttextures.com/patterns/diamond-upholstery.png') repeat;
+      opacity: 0.09;
+      z-index: 0;
+      pointer-events: none;
+      animation: bgFloat 16s linear infinite alternate;
+    }
+    @keyframes bgFloat {
+      from { background-position: 0 0; }
+      to { background-position: 120px 80px; }
+    }
+
+    /* Card and section enhancements */
+    .student-info-card,
+    .student-details,
+    .mess-details,
+    .charts-section,
+    .chart-container {
+      box-shadow: 0 8px 32px #7f53ac33, 0 2px 12px #3a8dde22;
+      transition: box-shadow 0.3s, transform 0.2s;
+    }
+    .student-info-card:hover,
+    .student-details:hover,
+    .mess-details:hover,
+    .charts-section:hover,
+    .chart-container:hover {
+      box-shadow: 0 16px 48px #7f53ac55, 0 4px 24px #3a8dde44;
+      transform: scale(1.02);
+    }
+
+    /* Section titles with glowing violet underline */
+    .student-details h2, .mess-details h2, .charts-section h2 {
+      position: relative;
+    }
+    .student-details h2::after, .mess-details h2::after, .charts-section h2::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 5px;
+      background: linear-gradient(90deg, #7f53ac 0%, #3a8dde 100%);
+      border-radius: 2px;
+      margin-top: 6px;
+      animation: underlineGlow 2s infinite alternate;
+    }
+    @keyframes underlineGlow {
+      from { opacity: 0.7; }
+      to { opacity: 1; box-shadow: 0 0 16px #7f53ac88; }
+    }
+
+    /* List icons bounce and glow */
+    .student-details ul li i, .mess-details ul li i {
+      animation: bounceIcon 2s infinite alternate;
+      color: #7f53ac;
+      text-shadow: 0 0 8px #7f53ac44;
+    }
+    @keyframes bounceIcon {
+      from { transform: translateY(0);}
+      to { transform: translateY(-8px);}
+    }
+
+    /* Chart containers with blue-violet border */
+    .chart-container {
+      border: 2px solid transparent;
+      border-image: linear-gradient(90deg, #3a8dde 0%, #7f53ac 100%) 1;
+    }
+
+    /* Buttons with blue-violet gradient and glow */
+    .logout-btn,
+    .btn,
+    .student-actions .btn {
+      background: linear-gradient(90deg, #7f53ac 0%, #3a8dde 100%);
+      color: #fff;
+      box-shadow: 0 0 16px 2px #7f53ac55, 0 4px 16px #3a8dde22;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.2s;
+      animation: pulseBtn 1.5s infinite alternate;
+    }
+    .logout-btn:hover,
+    .btn:hover,
+    .student-actions .btn:hover {
+      background: linear-gradient(90deg, #3a8dde 0%, #7f53ac 100%);
+      box-shadow: 0 0 32px 8px #7f53ac88;
+    }
+    @keyframes pulseBtn {
+      from { box-shadow: 0 0 16px 2px #7f53ac55; }
+      to { box-shadow: 0 0 32px 8px #7f53ac88; }
+    }
+
+    /* Responsive: keep the style on mobile */
+    @media (max-width: 700px) {
+      .student-header h1 {
+        font-size: 1.2rem;
+      }
+      .student-details, .mess-details, .charts-section, .chart-container {
+        box-shadow: 0 2px 8px #7f53ac22;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="student-header">
+    <h1>
+      <img src="https://via.placeholder.com/64" alt="Student Avatar" class="student-avatar">
+      Welcome Back, Shreyash Khade!
+    </h1>
+  </div>
+  <div class="student-info-card">
+    <div class="student-details">
+      <h2>Your Details</h2>
+      <ul>
+        <li><i class="fas fa-user"></i> Name: Shreyash Khade</li>
+        <li><i class="fas fa-id-card"></i> Student Id: 1234567890</li>
+        <li><i class="fas fa-envelope"></i> Email: shreyashshrikant589@gmail.com</li>
+        <li><i class="fas fa-phone"></i> Phone: 9699512001</li>
+        <li><i class="fas fa-university"></i> College: SSPM College</li>
+        <li><i class="fas fa-book"></i> Course: B.Tech Computer Science</li>
+        <li><i class="fas fa-calendar"></i> Year: 3rd Year</li>
+      </ul>
+      <!-- New section for your information -->
+      <div style="margin-top:24px; background:#e0eafc; border-radius:10px; padding:16px 12px; box-shadow:0 1px 6px #007bff08;">
+        <h3 style="color:#007bff; margin-bottom:10px; font-size:1.1rem;">
+          <i class="fa-solid fa-info-circle"></i> Your Information
+        </h3>
+        <p style="color:#2c5364; font-size:1.05rem; margin:0;">
+          Welcome to your personal mess portal! Here you can view your mess usage, payment status, ratings, and analytics. For any queries or updates, please contact the mess manager or use the feedback option. Keep your details updated for a smooth experience.
+        </p>
+        <!-- Added Bad Percentage Fee Section -->
+        <div style="margin-top:18px; background:#fff; border-radius:8px; padding:12px 10px; box-shadow:0 1px 4px #007bff05;">
+          <h4 style="color:#ff4d4f; margin-bottom:8px; font-size:1rem;">
+            <i class="fa-solid fa-percent"></i> Bad Percentage Fee
+          </h4>
+          <p style="color:#2c5364; font-size:0.98rem; margin:0;">
+            Your current bad percentage fee is <span style="color:#ff4d4f; font-weight:600;">0%</span>. Maintain good mess habits to avoid additional charges!
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="mess-details">
+      <h2>Mess Details</h2>
+      <ul>
+        <li><i class="fas fa-utensils"></i> Mess Name: SSPM MESS</li>
+        <li><i class="fas fa-calendar-alt"></i> Join Date: 17/9/2025</li>
+        <li><i class="fas fa-rupee-sign"></i> Mess Fee Paid: ₹3700</li>
+        <li><i class="fas fa-info-circle"></i> Status: Paid</li>
+        <li><i class="fas fa-star"></i> Last Month Rating: 4.5/5</li>
+        <li><i class="fas fa-chart-line"></i> Meals Consumed: 85</li>
+        <li><i class="fas fa-leaf"></i> Food Wastage: 2%</li>
+      </ul>
+    </div>
+    <div class="charts-section">
+      <h2>Your Mess Analytics</h2>
+      <div class="charts-row">
+        <div class="chart-container">
+          <h3>Monthly Meal Consumption</h3>
+          <canvas id="mealsChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <h3>Monthly Mess Ratings</h3>
+          <canvas id="ratingsChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <h3>Food Wastage (%)</h3>
+          <canvas id="wastageChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="student-actions">
+      <button class="logout-btn" onclick="window.location.href='index.html';"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </div>
+  <script>
+    // Meals Chart
+    new Chart(document.getElementById('mealsChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+        datasets: [{
+          label: 'Meals',
+          data: [80, 82, 78, 85, 90, 88, 87, 85],
+          backgroundColor: '#007bff'
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, max: 100 } }
+      }
+    });
+
+    // Ratings Chart
+    new Chart(document.getElementById('ratingsChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+        datasets: [{
+          label: 'Rating',
+          data: [4.2, 4.3, 4.1, 4.5, 4.6, 4.4, 4.5, 4.5],
+          borderColor: '#00c6ff',
+          backgroundColor: 'rgba(0,198,255,0.1)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, max: 5 } }
+      }
+    });
+
+    // Wastage Chart
+    new Chart(document.getElementById('wastageChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Wasted', 'Consumed'],
+        datasets: [{
+          data: [2, 98],
+          backgroundColor: ['#ff4d4f', '#00c6ff']
+        }]
+      },
+      options: {
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  </script>
+</body>
+</html>

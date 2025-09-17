@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Portal - Digital Mess Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      /* Set logo1.jpeg as full background image */
+      
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-portal {
+      background: rgba(255,255,255,0.98);
+      padding: 48px 36px 36px 36px;
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(44,83,100,0.18);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(2px);
+    }
+    .login-portal h2 {
+      color: #007bff;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+    }
+    .login-tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+      gap: 18px;
+    }
+    .login-tab {
+      flex: 1;
+      padding: 10px 0;
+      background: #e0eafc;
+      color: #2c5364;
+      border-radius: 8px 8px 0 0;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      border: none;
+      font-size: 1.08rem;
+    }
+    .login-tab.active {
+      background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%);
+      color: #fff;
+      box-shadow: 0 2px 8px #007bff33;
+    }
+    .login-form {
+      display: none;
+      animation: fadeIn 0.5s;
+    }
+    .login-form.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .input-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      color: #2c5364;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #b0bec5;
+      font-size: 1rem;
+      background: #f7f9fa;
+      margin-bottom: 6px;
+      transition: border 0.2s;
+    }
+    input:focus {
+      border: 1.5px solid #007bff;
+      outline: none;
+      background: #e0eafc;
+    }
+    .btn {
+      width: 100%;
+      background: linear-gradient(90deg, #007bff 0%, #00c6ff 100%);
+      color: #fff;
+      padding: 12px 0;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      font-family: 'Montserrat', Arial, sans-serif;
+      box-shadow: 0 2px 8px #007bff33;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #0056b3 0%, #007bff 100%);
+      transform: translateY(-2px) scale(1.04);
+    }
+    .forgot {
+      display: block;
+      margin-top: 12px;
+      color: #007bff;
+      text-decoration: none;
+      font-size: 0.98rem;
+      transition: color 0.2s;
+    }
+    .forgot:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+    .register-link {
+      margin-top: 18px;
+      font-size: 1rem;
+      color: #2c5364;
+    }
+    .register-link a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 4px;
+      transition: color 0.2s;
+    }
+    .register-link a:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+      .login-portal {
+        padding: 18px 6px 18px 6px;
+        max-width: 98vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-portal">
+    <h2><i class="fa-solid fa-right-to-bracket"></i> Login Portal</h2>
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="showForm('student')"><i class="fa-solid fa-user-graduate"></i> Student Login</button>
+      <button class="login-tab" onclick="showForm('manager')"><i class="fa-solid fa-user-tie"></i> Manager Login</button>
+    </div>
+    <form class="login-form active" id="student-form" action="student.html" method="get">
+      <div class="input-group">
+        <label for="student-username">Student Email/ID</label>
+        <input type="text" id="student-username" name="student-username" required>
+      </div>
+      <div class="input-group">
+        <label for="student-password">Password</label>
+        <input type="password" id="student-password" name="student-password" required>
+      </div>
+      <button type="submit" class="btn">Login as Student</button>
+      <a href="#" class="forgot">Forgot Password?</a>
+      <div class="register-link">
+        Don't have an account?
+        <a href="registration.html">Register here</a>
+      </div>
+    </form>
+    <form class="login-form" id="manager-form" action="#" method="post">
+      <div class="input-group">
+        <label for="manager-username">Manager Email/ID</label>
+        <input type="text" id="manager-username" name="manager-username" required>
+      </div>
+      <div class="input-group">
+        <label for="manager-password">Password</label>
+        <input type="password" id="manager-password" name="manager-password" required>
+      </div>
+        <button type="submit" class="btn" id="manager-login-btn">Login as Manager</button>
+      <a href="#" class="forgot">Forgot Password?</a>
+    </form>
+  </div>
+  <script>
+    function showForm(type) {
+      document.querySelectorAll('.login-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.login-form').forEach(form => form.classList.remove('active'));
+      if(type === 'student') {
+        document.querySelector('.login-tabs .login-tab:nth-child(1)').classList.add('active');
+        document.getElementById('student-form').classList.add('active');
+      } else {
+        document.querySelector('.login-tabs .login-tab:nth-child(2)').classList.add('active');
+        document.getElementById('manager-form').classList.add('active');
+      }
+    }
+    
+      // Redirect to manager.html on manager login
+      document.getElementById('manager-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        window.location.href = 'manager.html';
+      });
+  </script>
+</body>
+</html>

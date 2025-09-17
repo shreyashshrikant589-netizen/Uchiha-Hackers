@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manager Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+    header {
+      background: #162447;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin: 0;
+      font-weight: 700;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #f9d423;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 3rem 2rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+    .card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #f9d423;
+    }
+    .card p {
+      font-size: 1rem;
+      color: #e0e0e0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.75rem 2rem;
+      background: #f9d423;
+      color: #162447;
+      font-weight: 600;
+      border: none;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #e2b007;
+    }
+    @media (max-width: 700px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+        padding: 2rem 1rem;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        margin-top: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Manager Portal</h1>
+    <nav>
+  <a href="index.html">Dashboard</a>
+      <a href="#">Messages</a>
+      <a href="#">Team</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </nav>
+  </header>
+  <main>
+    <section class="dashboard">
+      <div class="card">
+        <h2>Messages</h2>
+        <p>View and manage all your mess communications in one place.</p>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfnvbYn1tKodkeWoue3IAj7jKp_slwiXOPwgrxXaplwuODsdw/viewform?usp=dialog" target="_blank" rel="noopener">Send Messages</a>
+      </div>
+      <div class="card">
+  <h2>Student Information</h2>
+  <p>Access and manage student details, mess preferences, and attendance.</p>
+  <form action="https://docs.google.com/spreadsheets/d/1BoHjzHaZanQiHhQu-jEsfBihrQup0nkyy0bmAYYEocc/edit?usp=sharing" method="get" target="_blank">
+    <button type="submit" class="btn">📊 View Students</button>
+  </form>
+</div>
+
+      <div class="card">
+        <h2>Mess Charts</h2>
+        <canvas id="messChart" width="300" height="200"></canvas>
+        <p>Visualize mess usage and meal statistics.</p>
+      </div>
+      <div class="card">
+        <h2>Mark Attendance</h2>
+        <p>Quickly mark and review student attendance for mess and classes.</p>
+        <form action="https://docs.google.com/spreadsheets/d/1BoHjzHaZanQiHhQu-jEsfBihrQup0nkyy0bmAYYEocc/edit?usp=sharing" method="get" target="_blank">
+          <button class="btn" type="submit">Mark Attendance</button>
+        </form>
+      </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const ctx = document.getElementById('messChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Breakfast', 'Lunch', 'Snacks', 'Dinner'],
+          datasets: [{
+            label: 'Meals Served',
+            data: [120, 200, 150, 180],
+            backgroundColor: [
+              '#f9d423', '#e2b007', '#1e3c72', '#2a5298'
+            ],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { color: '#fff' },
+              grid: { color: 'rgba(255,255,255,0.1)' }
+            },
+            x: {
+              ticks: { color: '#fff' },
+              grid: { color: 'rgba(255,255,255,0.1)' }
+            }
+          }
+        }
+      });
+    </script>
+  </main>
+</body>
+</html>

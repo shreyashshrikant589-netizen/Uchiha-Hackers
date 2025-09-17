@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Features - Digital Mess Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+    }
+    header {
+      background: rgba(44,83,100,0.95);
+      box-shadow: 0 2px 8px rgba(44,83,100,0.15);
+    }
+    .logo {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #fff;
+      padding: 15px 0 15px 30px;
+      letter-spacing: 2px;
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 20px;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      font-size: 1.05rem;
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+    .nav-links li a.active,
+    .nav-links li a:hover {
+      background: #007bff;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,123,255,0.15);
+    }
+    .features {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 30px 20px;
+      background: rgba(255,255,255,0.97);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(44,83,100,0.12);
+    }
+    .features h2 {
+      text-align: center;
+      color: #007bff;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      font-family: 'Montserrat', Arial, sans-serif;
+      letter-spacing: 1px;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+    }
+    .card {
+      background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(44,83,100,0.10);
+      padding: 28px 22px;
+      min-width: 240px;
+      max-width: 260px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Montserrat', Arial, sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 8px 32px rgba(0,123,255,0.18);
+      background: linear-gradient(120deg, #007bff 0%, #00c6ff 100%);
+      color: #fff;
+    }
+    .card i {
+      font-size: 2.6rem;
+      color: #007bff;
+      margin-bottom: 18px;
+      transition: color 0.2s;
+      animation: iconFloat 2s infinite alternate;
+    }
+    @keyframes iconFloat {
+      from { transform: translateY(0);}
+      to { transform: translateY(-8px);}
+    }
+    .card:hover i {
+      color: #fff;
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #2c5364;
+      transition: color 0.2s;
+    }
+    .card:hover h3 {
+      color: #fff;
+    }
+    .card p {
+      font-size: 1rem;
+      color: #2c5364;
+      margin-bottom: 0;
+      transition: color 0.2s;
+    }
+    .card:hover p {
+      color: #e0eafc;
+    }
+    /* Decorative effect: glowing border on hover */
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      pointer-events: none;
+      box-shadow: 0 0 0 0 rgba(0,123,255,0.3);
+      transition: box-shadow 0.3s;
+    }
+    .card:hover::after {
+      box-shadow: 0 0 24px 4px rgba(0,123,255,0.18);
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .cards {
+        gap: 18px;
+      }
+      .card {
+        min-width: 180px;
+        max-width: 220px;
+        padding: 18px 10px;
+      }
+    }
+    @media (max-width: 600px) {
+      .features {
+        padding: 10px 2px;
+      }
+      .cards {
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+      }
+      .card {
+        min-width: 90vw;
+        max-width: 95vw;
+        padding: 14px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Mess Management</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html" class="active">Features</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="features">
+    <h2>Key Features</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fa-solid fa-list-check"></i>
+        <h3>Reduce Manual Errors</h3>
+        <p>Automated records reduce human mistakes and improve accuracy.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-leaf"></i>
+        <h3>Minimize Food Wastage</h3>
+        <p>Smart tracking ensures exact meal count, reducing food waste.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-receipt"></i>
+        <h3>Transparent Billing</h3>
+        <p>Clear and automated billing ensures 100% transparency.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-utensils"></i>
+        <h3>TestiFood</h3>
+        <p>Students can rate and review daily meals for quality improvement.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h3>Meal Pre-Booking</h3>
+        <p>Book your meals in advance and avoid last-minute rush.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-user-group"></i>
+        <h3>Student Feedback</h3>
+        <p>Easy feedback system for continuous mess improvement.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>Monthly Reports</h3>
+        <p>Get detailed monthly reports of mess usage and expenses.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-bell"></i>
+        <h3>Notifications</h3>
+        <p>Receive instant notifications for menu changes and billing updates.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Secure Payments</h3>
+        <p>Pay your mess bills securely through integrated payment gateways.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-star"></i>
+        <h3>Special Requests</h3>
+        <p>Request special meals or dietary preferences easily.</p>
+      </div>
+      <!-- New Key Features Start Here -->
+      <div class="card">
+        <i class="fa-solid fa-clock"></i>
+        <h3>Mess Timings</h3>
+        <p>
+          <strong>Breakfast:</strong> 7:30am - 9:30am<br>
+          <strong>Lunch:</strong> 12:30pm - 2:30pm<br>
+          <strong>Dinner:</strong> 7:30pm - 9:30pm
+        </p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-credit-card"></i>
+        <h3>Pre-Paid System</h3>
+        <p>Recharge your mess account in advance for hassle-free dining and easy balance tracking.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-infinity"></i>
+        <h3>Unlimited Buffet Style</h3>
+        <p>Enjoy unlimited servings with our buffet-style mess for a satisfying meal experience.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-calendar-week"></i>
+        <h3>Weekly Menu</h3>
+        <p>Check the weekly menu online and plan your meals ahead for variety and taste.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-broom"></i>
+        <h3>Self-Service Cleaning</h3>
+        <p>Promote responsibility and hygiene with self-service cleaning stations for students.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-balance-scale"></i>
+        <h3>Balanced & Simple Diet</h3>
+        <p>Nutritious, balanced meals designed for student health, with simple yet tasty options.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-earth-asia"></i>
+        <h3>Regional Cuisine Blend</h3>
+        <p>Enjoy a blend of regional cuisines, bringing diversity and home-like flavors to your plate.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-champagne-glasses"></i>
+        <h3>The Special Dinner</h3>
+        <p>Celebrate with themed special dinners every month for a memorable mess experience.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-bread-slice"></i>
+        <h3>The Unchanging Staples</h3>
+        <p>Daily staples like rice, dal, and chapati always available for comfort and consistency.</p>
+      </div>
+      <div class="card">
+        <i class="fa-solid fa-people-arrows"></i>
+        <h3>Social Culture & Features</h3>
+        <p>Foster community with group dining, events, and interactive mess activities.</p>
+      </div>
+      <!-- New Key Features End Here -->
+    </div>
+  </section>
+</body>
+</html>
